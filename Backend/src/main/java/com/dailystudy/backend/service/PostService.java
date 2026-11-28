@@ -60,7 +60,11 @@ public class PostService {
         }
 
         post.setContent(dto.content());
-        post.setMediaUrl(dto.mediaUrl());
+
+        if (dto.mediaUrl() != null){
+            post.setMediaUrl(dto.mediaUrl().isBlank() ? null : dto.mediaUrl());
+        }
+
         post.setDataEdicao(Instant.now());
 
         Post salvo = postRepository.save(post);
